@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block Coliseum: Delete your account</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Delete your account</h1>
+<p class="meta"><strong>Block Coliseum</strong> by LuckassSss (Android app <code>com.blockcoliseum.game</code>)</p>
+
+<p>You can delete your Block Coliseum online account and its data at any time. Three ways to do it:</p>
+
+<h2>1. In the game</h2>
+<p>Open the game and tap <strong>MULTIPLAYER</strong>, then <strong>DELETE ACCOUNT</strong>. Tap it again to
+confirm.</p>
+
+<h2>2. Here, without the game</h2>
+<p>Enter your login and password. The account is deleted right away.</p>
+<form id="form">
+  <input id="login" placeholder="Login" autocomplete="username" autocapitalize="none" required>
+  <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+  <button id="go">Delete my account forever</button>
+</form>
+<p id="result" role="status"></p>
+
+<h2>3. By email</h2>
+<p>If you forgot your password, email <a href="mailto:ddarikin123497@gmail.com">ddarikin123497@gmail.com</a>
+with your login name and the subject "Delete account". We may ask for information to confirm the account is
+yours, and we will delete it within 30 days.</p>
+
+<h2>What is deleted, and when</h2>
+<ul>
+  <li><strong>Deleted immediately:</strong> your login name, password hash, account ID, account records and
+    sign-in sessions.</li>
+  <li><strong>Deleted within 14 days:</strong> copies in our daily database backups, which are erased
+    automatically.</li>
+  <li><strong>Not affected:</strong> your offline campaign progress, which is stored only on your device. It is
+    removed when you uninstall the game.</li>
+</ul>
+<p>Nothing is kept after that. See the <a href="index.html">Privacy Policy</a> for details.</p>
+
+<script>
+// Signs in to the game server and deletes the account (same requests the game makes).
+const API = "https://discopok.fun";
+const SERVER_KEY = "0455de0f945406880559b49be1fb27ca"; // public client key, as in the game
+const LOGIN_DOMAIN = "@players.discopok.fun"; // same as LOGIN_DOMAIN in the game's online.gd
+const form = document.getElementById("form"), result = document.getElementById("result");
+const go = document.getElementById("go");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const login = document.getElementById("login").value.trim().toLowerCase();
+  const password = document.getElementById("password").value;
+  if (!confirm(`Delete the account "${login}" forever? This can't be undone.`)) return;
+  go.disabled = true;
+  result.textContent = "Deleting…";
+  try {
+    const auth = await fetch(`${API}/v2/account/authenticate/email?create=false`, {
+      method: "POST",
+      headers: { Authorization: "Basic " + btoa(SERVER_KEY + ":"), "Content-Type": "application/json" },
+      body: JSON.stringify({ email: login + LOGIN_DOMAIN, password }),
+    });
+    if (!auth.ok) {
+      result.textContent = auth.status >= 500 ? "The server is not available. Please try again later."
+        : "Wrong login or password.";
+      return;
+    }
+    const { token } = await auth.json();
+    const del = await fetch(`${API}/v2/account`, { method: "DELETE", headers: { Authorization: "Bearer " + token } });
+    result.textContent = del.ok ? `The account "${login}" has been deleted.`
+      : "Something went wrong. Please email us and we will delete the account.";
+    if (del.ok) form.reset();
+  } catch {
+    result.textContent = "Can't reach the server. Check your connection and try again.";
+  } finally {
+    go.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

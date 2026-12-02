@@ -4,17 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Block Coliseum: Privacy Policy</title>
-<style>
-  body { font: 16px/1.6 Georgia, "Times New Roman", serif; color: #1a1a1a; max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
-  h1 { font-size: 28px; margin: 0 0 4px; }
-  h2 { font-size: 19px; margin: 28px 0 6px; break-after: avoid; }
-  .meta { color: #555; margin: 0 0 24px; }
-  .box { border: 1px solid #ccc; background: #f6f6f6; padding: 12px 16px; }
-  a { color: #1a4fa0; }
-  li { margin: 2px 0; }
-  @page { margin: 20mm 18mm; }
-  @media print { body { padding: 0; font-size: 11pt; } .box { break-inside: avoid; } }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -23,94 +13,122 @@
 Effective date and last updated: December 2, 2026</p>
 
 <div class="box">
-<strong>Summary.</strong> Block Coliseum does not collect, store on any server, share or sell any personal
-information. It has no accounts, ads, analytics, in-app purchases or online features, and it doesn't use the
-internet. Your game progress is saved only on your own device.
+<strong>Summary.</strong> The campaign works fully offline and collects nothing: your progress stays on your
+device. An online account is <strong>optional</strong> and is only needed for multiplayer. If you create one,
+we store your <strong>login name</strong>, a <strong>one-way hash of your password</strong> (never the
+password itself) and basic account records on our server. We don't ask for your name, email or phone number.
+There are no ads, no analytics and no tracking, and we never sell your data. You can delete your account at any
+time, in the game or <a href="delete-account.html">on this website</a>.
 </div>
 
 <h2>1. Who we are</h2>
 <p>Block Coliseum (the "<strong>Game</strong>") is developed and published by the independent developer
 <strong>LuckassSss</strong>, based in the Republic of Moldova ("<strong>we</strong>", "<strong>us</strong>",
-"<strong>our</strong>"). We are responsible for the processing described in this policy.
+"<strong>our</strong>"). We are the controller of the personal data described in this policy.
 Contact: <a href="mailto:ddarikin123497@gmail.com">ddarikin123497@gmail.com</a>.</p>
-<p>This policy explains what happens to information when you use the Game. It applies to the current version
-of the Game distributed through Google Play.</p>
 
-<h2>2. Information we do not collect</h2>
-<p>The Game does not collect or send us, or anyone else, any of the following:</p>
+<h2>2. Playing without an account</h2>
+<p>You can play the whole campaign without an account or an internet connection. The Game then keeps a small
+file inside its private storage on your device. It contains only game data: completed stages, coins, gems,
+owned and equipped skins, mission and daily quest progress, and game statistics. The Game also reads your
+device's date to refresh daily quests. This data never leaves your device, is not included in Android cloud
+backup, and is deleted when you uninstall the Game or clear its data. We can't see or restore it.</p>
+
+<h2>3. Online account (optional)</h2>
+<p>To play online you can create an account with a login name and a password. We then process:</p>
+<table>
+  <tr><th>Data</th><th>Details</th></tr>
+  <tr><td>Login name</td><td>Chosen by you (3–20 letters, digits or _). It may be shown to other players in
+    online features. Please don't use your real name or other personal details in it.</td></tr>
+  <tr><td>Password</td><td>Sent over an encrypted connection. It is stored only as a one-way bcrypt hash, so
+    neither we nor anyone else can read it.</td></tr>
+  <tr><td>Account records</td><td>A random account ID, the time the account was created and updated, and
+    sign-in session tokens. For technical reasons the account record also holds an internal placeholder
+    address made from your login name (for example <code>name@players.discopok.fun</code>). It is not your
+    email address, and no messages are ever sent to it.</td></tr>
+  <tr><td>Technical data</td><td>Your IP address and basic request details are processed to deliver the
+    connection. We don't keep access logs of IP addresses. Technical error logs are limited in size and
+    overwritten automatically. We don't use any of this to identify, profile or locate you.</td></tr>
+</table>
+<p>The Game also stores your sign-in session on your device, so you stay signed in between launches until you
+sign out.</p>
+<p><strong>Purposes and legal bases.</strong> We use this data only to create and run your account, sign you in
+and provide online features. This is necessary to perform our agreement with you (Article 6(1)(b) GDPR). We also
+use it to keep the service secure and prevent cheating and abuse, which is our legitimate interest
+(Article 6(1)(f) GDPR). We don't use it for advertising, profiling or automated decisions.</p>
+
+<h2>4. Where your data is stored and who can see it</h2>
+<p>Account data is stored on our own server at <code>discopok.fun</code>. It runs the open-source game server
+Nakama with a PostgreSQL database, in a data center of a hosting provider that processes the data only on our
+behalf. Connections between the Game and the server are encrypted (HTTPS/TLS). The database is not reachable from
+the internet, and only the developer has administrator access. The server may be in a country other than yours.
+Where the law requires it, we rely on appropriate safeguards for such transfers.</p>
+<p>We do not sell your personal data. We do not share it with third parties, except the hosting provider acting
+for us, or when the law requires us to disclose it (for example, a valid court order).</p>
+
+<h2>5. How long we keep it</h2>
 <ul>
-  <li>your name, email address, phone number or any other contact details;</li>
-  <li>device identifiers, advertising IDs, IP addresses or account information;</li>
-  <li>your location, contacts, photos, files, camera, microphone or any other device data;</li>
-  <li>usage statistics, analytics or behavioral data;</li>
-  <li>payment or financial information.</li>
+  <li>Account data is kept until you delete your account. It is then removed from the live database immediately.
+    Copies in our daily backups (on the same server, readable only by the administrator) are erased
+    automatically within 14 days.</li>
+  <li>Technical server logs are limited in size and overwritten automatically as new ones are written.</li>
+  <li>If we shut down the online service, we will delete all accounts after giving notice in the Game.</li>
 </ul>
-<p>The Game asks for <strong>no Android permissions</strong>, including internet access. It cannot transmit
-data off your device.</p>
 
-<h2>3. Information stored only on your device</h2>
-<p>To save your game, the Game keeps a small file inside its private app storage on your device. It contains
-only game data: completed stages, coins, gems, owned and equipped skins, mission and daily quest progress, and
-game statistics (for example, lines cleared). The Game also reads your device's date to refresh daily quests.
-This information:</p>
+<h2>6. Deleting your account</h2>
+<p>You can delete your account and its data at any time:</p>
 <ul>
-  <li>never leaves your device and is never sent to us or to third parties;</li>
-  <li>is not included in Android cloud backup;</li>
-  <li>is permanently deleted when you uninstall the Game or clear its data in Android settings.</li>
+  <li>in the Game: <strong>MULTIPLAYER → DELETE ACCOUNT</strong> (tap twice to confirm);</li>
+  <li>on the web, without the Game: <a href="delete-account.html">Delete your Block Coliseum account</a>;</li>
+  <li>by email to <a href="mailto:ddarikin123497@gmail.com">ddarikin123497@gmail.com</a> with your login
+    name. We may ask for information to confirm the account is yours.</li>
 </ul>
-<p>Because this data stays on your device and never reaches us, we cannot see, access, restore or recover it.</p>
+<p>Uninstalling the Game does not delete your online account. Your offline campaign progress is not affected by
+deleting the account.</p>
 
-<h2>4. Third-party services</h2>
-<p>The Game contains no third-party advertising, analytics, tracking or social media software development kits
-(SDKs).</p>
-<p>You download the Game from <strong>Google Play</strong>, which is operated by Google. Google handles
-your Google account, the download and any app reviews under its own
-<a href="https://policies.google.com/privacy">Privacy Policy</a>. As a developer, we may see aggregated,
-anonymous statistics and crash reports from Google Play Console (for example, install counts or a list of
-device models). These don't identify you, and we use them only to fix problems and improve the Game.</p>
+<h2>7. Third-party services</h2>
+<p>The Game contains no third-party advertising, analytics, tracking or social media SDKs.</p>
+<p>You download the Game from <strong>Google Play</strong>, operated by Google under its own
+<a href="https://policies.google.com/privacy">Privacy Policy</a>. As a developer we may see aggregated,
+anonymous statistics and crash reports from Google Play Console. These don't identify you.
+This website is hosted on GitHub Pages, which may log visits under the
+<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub
+Privacy Statement</a>. The server's HTTPS certificate comes from Let's Encrypt; no user data is shared with
+it.</p>
 
-<h2>5. If you contact us</h2>
-<p>If you email us, we receive your email address and whatever you choose to write. We use it only to reply
-to you and handle your request. Our legal basis is our legitimate interest in answering you, or the steps you
-ask us to take. We keep the correspondence only as long as needed for that purpose, and we delete it sooner if
-you ask. Our email service (Google Gmail) may process these messages on servers outside your country.</p>
+<h2>8. Children</h2>
+<p>The offline campaign is suitable for everyone and collects no data. Online accounts are intended for players
+aged 13 or older. Children under 13 should not create an account. If we learn that a child under 13 has created
+one, we will delete it. Parents or guardians can contact us at any time to have a child's account deleted.</p>
 
-<h2>6. Children</h2>
-<p>The Game is suitable for a general audience. We do not knowingly collect personal information from anyone,
-including children under 13 (or the minimum age of digital consent in their country). The Game itself collects
-no information from any user. If a parent or guardian believes their child has emailed us personal information,
-please contact us and we will delete it promptly.</p>
-
-<h2>7. Your rights</h2>
-<p>Depending on where you live, data protection laws give you rights over your personal data. These include
-the Law of the Republic of Moldova on personal data protection, the EU and UK General Data Protection
-Regulation (GDPR), the California Consumer Privacy Act (CCPA/CPRA), Brazil's LGPD and similar laws. Your rights
-can include access, correction, deletion, restriction, objection, data portability and withdrawing consent.</p>
-<p>Because the Game collects no personal data, we hold none about you, except any emails you send us. You can
-use your rights over that correspondence by writing to the address above. We will respond within the time
-required by law (normally within 30 days).</p>
-<p>We do not sell personal information, and we do not "share" it for cross-context behavioral advertising, as
+<h2>9. Your rights</h2>
+<p>Depending on where you live, laws give you rights over your personal data. These include the Law of the
+Republic of Moldova on personal data protection, the EU and UK GDPR, the California Consumer Privacy Act
+(CCPA/CPRA), Brazil's LGPD and similar laws. Your rights can include access, correction, deletion,
+restriction, objection and data portability.</p>
+<p>You can delete your account yourself (section 6). For any other request, email us with your login name.
+We will answer within the time the law requires, normally within 30 days.</p>
+<p>We do not sell personal information. We do not "share" it for cross-context behavioral advertising, as
 those terms are defined in the CCPA.</p>
-<p>You have the right to complain to a data protection supervisory authority. Examples are the National Center
-for Personal Data Protection of the Republic of Moldova, or the authority where you live.</p>
+<p>You can also complain to a data protection authority, such as the National Center for Personal Data
+Protection of the Republic of Moldova, or the authority where you live.</p>
 
-<h2>8. Security</h2>
-<p>Your game data stays in the Game's private storage on your device, which Android keeps separate from other
-apps. Emails you send us are protected by the security measures of our email provider. No method of storage or
-transmission is completely secure, but we keep the information we hold to a minimum.</p>
+<h2>10. Security</h2>
+<p>Passwords are stored only as bcrypt hashes. All traffic is encrypted with TLS. The database is closed to the
+internet behind a firewall, and administrator access is limited to the developer. No system is completely
+secure, so please use a password you don't use anywhere else. There is no email on the account, so a lost
+password cannot be recovered.</p>
 
-<h2>9. Changes to this policy</h2>
-<p>We may add features in future versions, such as online play, ads or in-app purchases. Some of these would
-involve processing data. If so, we will update this policy <strong>before</strong> that version is released,
-change the "last updated" date above, and update the Data safety section of our Google Play listing. We will
-ask for your consent in the Game where the law requires it. Please check this page from time to time.</p>
+<h2>11. Changes to this policy</h2>
+<p>If we change how we handle data, we will update this policy before the change takes effect, change the date
+above, and update the Data safety section of our Google Play listing. We will also tell you in the Game
+where the law requires it.</p>
 
-<h2>10. Contact</h2>
-<p>For any question about this policy or your privacy, contact:<br>
-LuckassSss, developer of Block Coliseum, Republic of Moldova<br>
+<h2>12. Contact</h2>
+<p>LuckassSss, developer of Block Coliseum, Republic of Moldova<br>
 Email: <a href="mailto:ddarikin123497@gmail.com">ddarikin123497@gmail.com</a></p>
 
-<p>See also: <a href="terms.html">Terms of Use</a>.</p>
+<p>See also: <a href="terms.html">Terms of Use</a> · <a href="delete-account.html">Delete your account</a></p>
 
 </body>
 </html>
