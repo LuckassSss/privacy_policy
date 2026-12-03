@@ -43,10 +43,8 @@ yours, and we will delete it within 30 days.</p>
 <p>Nothing is kept after that. See the <a href="index.html">Privacy Policy</a> for details.</p>
 
 <script>
-// Signs in to the game server and deletes the account (same requests the game makes).
+// Signs in to the game server and deletes the account (the same requests the game makes).
 const API = "https://discopok.fun";
-const SERVER_KEY = "0455de0f945406880559b49be1fb27ca"; // public client key, as in the game
-const LOGIN_DOMAIN = "@players.discopok.fun"; // same as LOGIN_DOMAIN in the game's online.gd
 const form = document.getElementById("form"), result = document.getElementById("result");
 const go = document.getElementById("go");
 
@@ -58,10 +56,10 @@ form.addEventListener("submit", async (e) => {
   go.disabled = true;
   result.textContent = "Deleting…";
   try {
-    const auth = await fetch(`${API}/v2/account/authenticate/email?create=false`, {
+    const auth = await fetch(`${API}/v1/account/login`, {
       method: "POST",
-      headers: { Authorization: "Basic " + btoa(SERVER_KEY + ":"), "Content-Type": "application/json" },
-      body: JSON.stringify({ email: login + LOGIN_DOMAIN, password }),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ login, password }),
     });
     if (!auth.ok) {
       result.textContent = auth.status >= 500 ? "The server is not available. Please try again later."
@@ -69,7 +67,7 @@ form.addEventListener("submit", async (e) => {
       return;
     }
     const { token } = await auth.json();
-    const del = await fetch(`${API}/v2/account`, { method: "DELETE", headers: { Authorization: "Bearer " + token } });
+    const del = await fetch(`${API}/v1/account`, { method: "DELETE", headers: { Authorization: "Bearer " + token } });
     result.textContent = del.ok ? `The account "${login}" has been deleted.`
       : "Something went wrong. Please email us and we will delete the account.";
     if (del.ok) form.reset();
