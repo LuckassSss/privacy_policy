@@ -13,10 +13,12 @@
 Effective date and last updated: December 5, 2026</p>
 
 <div class="box">
-<strong>Summary.</strong> The campaign works fully offline and collects nothing: your progress stays on your
-device. An online account is <strong>optional</strong> and is only needed for multiplayer. If you create one,
-we store your <strong>login name</strong>, a <strong>one-way hash of your password</strong> (never the
-password itself) and basic account records on our server. Online matches are played live and are not saved.
+<strong>Summary.</strong> Without an account the campaign works fully offline and collects nothing: your
+progress stays on your device. An online account is <strong>optional</strong>. It is needed for multiplayer and
+keeps your progress safe on our server. If you create one, we store your <strong>login name</strong>, a
+<strong>one-way hash of your password</strong> (never the password itself), basic account records and your
+<strong>game progress</strong> (stages, coins, gems, skins, quests, game statistics and a history of coin and
+gem changes) on our server. Online matches are played live and are not saved.
 We don't ask for your name, email or phone number.
 There are no ads, no analytics and no tracking, and we never sell your data. You can delete your account at any
 time, in the game or <a href="delete-account.html">on this website</a>.
@@ -32,11 +34,15 @@ Contact: <a href="mailto:ddarikin123497@gmail.com">ddarikin123497@gmail.com</a>.
 <p>You can play the whole campaign without an account or an internet connection. The Game then keeps a small
 file inside its private storage on your device. It contains only game data: completed stages, coins, gems,
 owned and equipped skins, mission and daily quest progress, and game statistics. The Game also reads your
-device's date to refresh daily quests. This data never leaves your device, is not included in Android cloud
+device's date to refresh daily quests. This data stays on your device, is not included in Android cloud
 backup, and is deleted when you uninstall the Game or clear its data. We can't see or restore it.</p>
+<p>There is one exception, which happens only if you choose to create or sign in to an account: the first time
+you sign in to an account that has no progress yet, the Game copies this progress to the account once, so you
+don't start over (see section 3). If the account already has progress, nothing is copied. Either way, the file
+on your device stays as it is, and you see it again when you sign out.</p>
 
 <h2>3. Online account (optional)</h2>
-<p>To play online you can create an account with a login name and a password. We then process:</p>
+<p>You can create an account with a login name and a password. We then process:</p>
 <table>
   <tr><th>Data</th><th>Details</th></tr>
   <tr><td>Login name</td><td>Chosen by you (3–20 letters, digits or _). It is shown to your opponent in
@@ -58,13 +64,29 @@ backup, and is deleted when you uninstall the Game or clear its data. We can't s
     Match data is processed only in the server's memory while the match lasts and is not saved. The server's log
     records only that a match started and ended, with a random match number, the result and its length, but not
     who played it.</td></tr>
+  <tr><td>Game progress</td><td>While you are signed in, your progress is kept on our server instead of only
+    on your device: completed stages, coins and gems, the skins you own (and whether you bought them, won them
+    or brought them from your device), your deck and board, main quest, daily quest and mission progress, and
+    game statistics (matches played and won, lines cleared, junk rows sent, quads, skills used, best score and
+    online matches played). Daily quests then follow the server's date (UTC).</td></tr>
+  <tr><td>Coin and gem history</td><td>A record of each change to your coins and gems: the amount, your new
+    balance, the reason (for example a stage win, a quest or a purchase in the Game's shop) and the time.</td></tr>
+  <tr><td>Campaign match results</td><td>Campaign stages are played on your device, so the Game sends each
+    finished stage to the server: a random report number, the stage, whether you won, your score, lines, junk
+    rows sent, quads, skills used, the match length and the time. The server checks them, updates your progress
+    and keeps them with your account.</td></tr>
+  <tr><td>Uploaded progress</td><td>If your device's progress was copied to the account at your first sign-in
+    (section 2), the time it happened. The server checks the copied numbers and may lower values that the Game
+    could not have given, such as more coins than its rewards pay.</td></tr>
 </table>
 <p>The Game also stores your sign-in session on your device, so you stay signed in between launches until you
-sign out.</p>
-<p><strong>Purposes and legal bases.</strong> We use this data only to create and run your account, sign you in
-and provide online features, such as online matches. This is necessary to perform our agreement with you (Article 6(1)(b) GDPR). We also
-use it to keep the service secure and prevent cheating and abuse, which is our legitimate interest
-(Article 6(1)(f) GDPR). We don't use it for advertising, profiling or automated decisions.</p>
+sign out. While you are signed in, it keeps a copy of your account's progress on your device to show it
+offline, and the results of stages played offline until they reach the server.</p>
+<p><strong>Purposes and legal bases.</strong> We use this data only to create and run your account, sign you in,
+provide online features, such as online matches, and keep your progress so it survives reinstalls and follows
+your account to another device. This is necessary to perform our agreement with you (Article 6(1)(b) GDPR). We
+also use it to keep the service secure and prevent cheating and abuse (for example, checking that match results
+and progress are possible), which is our legitimate interest (Article 6(1)(f) GDPR). We don't use it for advertising, profiling or automated decisions.</p>
 
 <h2>4. Where your data is stored and who can see it</h2>
 <p>Account data is stored on our own server at <code>discopok.fun</code>. It runs our own game server software
@@ -79,7 +101,8 @@ the law requires us to disclose it (for example, a valid court order). We do not
 
 <h2>5. How long we keep it</h2>
 <ul>
-  <li>Account data is kept until you delete your account. It is then removed from the live database immediately.
+  <li>Account data, including your game progress, statistics, coin and gem history and campaign match results,
+    is kept until you delete your account. It is then removed from the live database immediately.
     Copies in our daily backups (on the same server, readable only by the administrator) are erased
     automatically within 14 days.</li>
   <li>Match data is not kept after the match ends. The log line about a match doesn't identify the players.</li>
@@ -95,8 +118,10 @@ the law requires us to disclose it (for example, a valid court order). We do not
   <li>by email to <a href="mailto:ddarikin123497@gmail.com">ddarikin123497@gmail.com</a> with your login
     name. We may ask for information to confirm the account is yours.</li>
 </ul>
-<p>Uninstalling the Game does not delete your online account. Your offline campaign progress is not affected by
-deleting the account.</p>
+<p>Deleting the account deletes everything stored with it, including its game progress, statistics, coin and
+gem history and campaign match results. Deleting it in the Game also removes the account's copy of its
+progress from that device. Uninstalling the Game does not delete your online account. The progress saved on
+your device without an account is not affected by deleting the account.</p>
 
 <h2>7. Third-party services</h2>
 <p>The Game contains no third-party advertising, analytics, tracking or social media SDKs.</p>
