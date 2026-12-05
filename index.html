@@ -10,13 +10,14 @@
 
 <h1>Privacy Policy</h1>
 <p class="meta"><strong>Block Coliseum</strong> (Android app <code>com.blockcoliseum.game</code>)<br>
-Effective date and last updated: December 3, 2026</p>
+Effective date and last updated: December 5, 2026</p>
 
 <div class="box">
 <strong>Summary.</strong> The campaign works fully offline and collects nothing: your progress stays on your
 device. An online account is <strong>optional</strong> and is only needed for multiplayer. If you create one,
 we store your <strong>login name</strong>, a <strong>one-way hash of your password</strong> (never the
-password itself) and basic account records on our server. We don't ask for your name, email or phone number.
+password itself) and basic account records on our server. Online matches are played live and are not saved.
+We don't ask for your name, email or phone number.
 There are no ads, no analytics and no tracking, and we never sell your data. You can delete your account at any
 time, in the game or <a href="delete-account.html">on this website</a>.
 </div>
@@ -38,8 +39,8 @@ backup, and is deleted when you uninstall the Game or clear its data. We can't s
 <p>To play online you can create an account with a login name and a password. We then process:</p>
 <table>
   <tr><th>Data</th><th>Details</th></tr>
-  <tr><td>Login name</td><td>Chosen by you (3–20 letters, digits or _). It may be shown to other players in
-    online features. Please don't use your real name or other personal details in it.</td></tr>
+  <tr><td>Login name</td><td>Chosen by you (3–20 letters, digits or _). It is shown to your opponent in
+    online matches. Please don't use your real name or other personal details in it.</td></tr>
   <tr><td>Password</td><td>Sent over an encrypted connection. It is stored only as a one-way bcrypt hash, so
     neither we nor anyone else can read it.</td></tr>
   <tr><td>Account records</td><td>A random account ID, the time the account was created, and your sign-in
@@ -50,28 +51,38 @@ backup, and is deleted when you uninstall the Game or clear its data. We can't s
   <tr><td>Technical data</td><td>Your IP address and basic request details are processed to deliver the
     connection. We don't keep access logs of IP addresses. Technical error logs are limited in size and
     overwritten automatically. We don't use any of this to identify, profile or locate you.</td></tr>
+  <tr><td>Match data</td><td>During an online match the Game sends our server your deck (which skin each
+    piece wears), your board (its blocks, score, lines and incoming junk rows), the skills and attacks you
+    trigger, and your final score. The server passes your board, deck and skill effects on to your opponent, who
+    sees them together with your login name. Your opponent may be a computer-controlled player run by our server.
+    Match data is processed only in the server's memory while the match lasts and is not saved. The server's log
+    records only that a match started and ended, with a random match number, the result and its length, but not
+    who played it.</td></tr>
 </table>
 <p>The Game also stores your sign-in session on your device, so you stay signed in between launches until you
 sign out.</p>
 <p><strong>Purposes and legal bases.</strong> We use this data only to create and run your account, sign you in
-and provide online features. This is necessary to perform our agreement with you (Article 6(1)(b) GDPR). We also
+and provide online features, such as online matches. This is necessary to perform our agreement with you (Article 6(1)(b) GDPR). We also
 use it to keep the service secure and prevent cheating and abuse, which is our legitimate interest
 (Article 6(1)(f) GDPR). We don't use it for advertising, profiling or automated decisions.</p>
 
 <h2>4. Where your data is stored and who can see it</h2>
 <p>Account data is stored on our own server at <code>discopok.fun</code>. It runs our own game server software
 with a PostgreSQL database, in a data center of a hosting provider that processes the data only on our
-behalf. Connections between the Game and the server are encrypted (HTTPS/TLS). The database is not reachable from
+behalf. Connections between the Game and the server, including online matches, are encrypted (HTTPS and secure
+WebSockets over TLS). The database is not reachable from
 the internet, and only the developer has administrator access. The server may be in a country other than yours.
 Where the law requires it, we rely on appropriate safeguards for such transfers.</p>
-<p>We do not sell your personal data. We do not share it with third parties, except the hosting provider acting
-for us, or when the law requires us to disclose it (for example, a valid court order).</p>
+<p>In an online match, your opponent sees your login name, deck and board, as described in section 3. Apart from
+that, we do not share your personal data with third parties, except the hosting provider acting for us, or when
+the law requires us to disclose it (for example, a valid court order). We do not sell your personal data.</p>
 
 <h2>5. How long we keep it</h2>
 <ul>
   <li>Account data is kept until you delete your account. It is then removed from the live database immediately.
     Copies in our daily backups (on the same server, readable only by the administrator) are erased
     automatically within 14 days.</li>
+  <li>Match data is not kept after the match ends. The log line about a match doesn't identify the players.</li>
   <li>Technical server logs are limited in size and overwritten automatically as new ones are written.</li>
   <li>If we shut down the online service, we will delete all accounts after giving notice in the Game.</li>
 </ul>
@@ -115,7 +126,8 @@ those terms are defined in the CCPA.</p>
 Protection of the Republic of Moldova, or the authority where you live.</p>
 
 <h2>10. Security</h2>
-<p>Passwords are stored only as bcrypt hashes. All traffic is encrypted with TLS. The database is closed to the
+<p>Passwords are stored only as bcrypt hashes. All traffic, including online matches, is encrypted with TLS.
+The database is closed to the
 internet behind a firewall, and administrator access is limited to the developer. No system is completely
 secure, so please use a password you don't use anywhere else. There is no email on the account, so a lost
 password cannot be recovered.</p>
